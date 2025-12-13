@@ -677,8 +677,25 @@ body {
         gap: 40px;
     }
 
+    /* En móviles hacer que la imagen quede primero (encima del texto) */
+    .content-grid.reverse {
+        /* Usar flex en móviles para controlar el orden de apilado sin efectos inesperados de grid */
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+    }
+
     .content-grid.reverse > .content-image {
         order: 0;
+        width: 850px; /* asegurar tamaño móvil */
+        height: auto;
+        margin: 0 auto 10px auto;
+        align-self: center;
+    }
+
+    .content-grid.reverse > .content-text {
+        order: 1;
     }
 
     .content-text h2 {
@@ -730,14 +747,21 @@ body {
     }
 
     .app-section .content-image {
-        width: 250px;
-        height: 250px;
-        margin: 0 auto;
+        /* En móvil usar ancho completo del contenedor y posición estática
+           para evitar que la imagen se superponga al texto/botones */
+        width: 100%;
+        height: auto;
+        margin: 0 auto 18px auto;
+        position: static;
     }
 
     .app-section .content-image img {
-        width: 180%;
-        margin-left: -60px;
+        width: 100%;
+        max-width: 420px;
+        margin-left: 0;
+        position: static;
+        top: auto;
+        transform: none;
     }
 }
 
@@ -787,14 +811,19 @@ body {
     }
 
     .app-section .content-image {
-        width: 200px;
-        height: 200px;
-        margin: 0 auto;
+        /* Móvil pequeño: ancho completo y posición estática */
+        width: 100%;
+        height: auto;
+        margin: 0 auto 14px auto;
+        position: static;
     }
 
     .app-section .content-image img {
-        width: 160%;
-        margin-left: -40px;
+        width: 100%;
+        max-width: 360px;
+        margin-left: 0;
+        position: static;
+        transform: none;
     }
 
     .content-section {
